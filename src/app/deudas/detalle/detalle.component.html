@@ -1,0 +1,23 @@
+<div class="container" *ngIf="deuda">
+  <h2>Detalle de Deuda</h2>
+
+  <form (ngSubmit)="guardar()">
+    <label>Total:</label>
+    <input type="number" [(ngModel)]="deuda.total" name="total" required />
+
+    <label>Estado:</label>
+    <select [(ngModel)]="deuda.estado" name="estado">
+      <option [value]="1">Pendiente</option>
+      <option [value]="2">Pagada</option>
+    </select>
+
+    <label>Fecha Pago (opcional):</label>
+    <input type="datetime-local"
+           [(ngModel)]="deuda.fechaPago"
+           name="fechaPago"
+           [disabled]="deuda.estado !== 2" />
+
+    <button type="submit">Guardar Cambios</button>
+    <button type="button" (click)="eliminar()">Eliminar</button>
+  </form>
+</div>
